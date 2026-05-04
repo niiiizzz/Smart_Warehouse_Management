@@ -1,0 +1,119 @@
+# Node.js
+# Build a general Node.js project with npm.
+# Add steps that analyze code, save build artifacts, deploy, and more:
+# https://docs.microsoft.com/azure/devops/pipelines/languages/javascript
+
+# azure-pipelines.yml  ← place at root of smart-wms/
+
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  NODE_VERSION: '20.x'
+
+stages:
+
+# ─── STAGE 1: TEST ───────────────────────────────────────────────────────────
+- stage: Test
+  displayName: 'Run Tests'
+  jobs:
+  - job: TestBackend
+    displayName: 'Backend Tests (Node + Express)'
+    steps:
+    - task: NodeTool@0
+      inputs:
+        versionSpec: $(NODE_VERSION)
+      displayName: 'Use Node.js $(NODE_VERSION)'
+
+    - script: |
+        cd backend
+        npm ci
+        npm test
+      displayName: 'Install deps & run tests'
+      continueOnError: false
+
+  - job: TestFrontend
+    displayName: 'Frontend Build Check'
+    steps:
+    - task: NodeTool@0
+      inputs:
+        versionSpec: $(NODE_VERSION)
+
+    - script: |
+        cd frontend
+        npm ci
+        npm run build
+      displayName: 'Install deps & build React app'
+
+# ─── STAGE 2: DEPLOY BACKEND ─────────────────────────────────────────────────
+- stage: DeployBackend
+  displayName: 'Deploy Backend → Azure App Service'
+  dependsOn: Test
+  condition: succeeded()
+  jobs:
+  - deployment: DeployExpressAPI
+    displayName: 'Deploy Node/Express to App Service'
+    environment: production
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - checkout: self
+
+          - task: NodeTool@0
+            inputs:
+              versionSpec: $(NODE_VERSION)
+
+          - script: |
+              cd backend
+              npm ci --production
+            displayName: 'Install production deps'
+
+          - task: ArchiveFiles@2
+            inputs:
+              rootFolderOrFile: '$(System.DefaultWorkingDirectory)/backend'
+              includeRootFolder: false
+              archiveType: zip
+              archiveFile: '$(Build.ArtifactStagingDirectory)/backend.zip'
+            displayName: 'Zip backend'
+
+          - task: AzureWebApp@1
+            inputs:
+              azureSubscription: 'WMS-Azure-Connection'
+              appType: webAppLinux
+              appName: 'wms-backend'
+              package: '$(Build.ArtifactStagingDirectory)/backend.zip'
+              startUpCommand: 'node src/index.js'
+            displayName: 'Deploy to App Service'
+
+# ─── STAGE 3: DEPLOY FRONTEND ────────────────────────────────────────────────
+- stage: DeployFrontend
+  displayName: 'Deploy Frontend → Azure Static Web Apps'
+  dependsOn: Test
+  condition: succeeded()
+  jobs:
+  - job: BuildAndDeployReact
+    displayName: 'Build Vite + Deploy to Static Web Apps'
+    steps:
+    - task: NodeTool@0
+      inputs:
+        versionSpec: $(NODE_VERSION)
+
+    - script: |
+        cd frontend
+        npm ci
+        npm run build
+      displayName: 'Build Vite React app'
+
+    - task: AzureStaticWebApp@0
+      inputs:
+        azure_static_web_apps_api_token: $(e1cb9c6c0bb34f2ca0ef178eab17259ee90aade0697681454b18c3d069708d4107-6cb3d69a-df5c-40df-a5b5-7af43a048af400021110058ce200)
+        app_location: '/frontend'
+        output_location: 'dist'
+        skip_app_build: true
+      displayName: 'Deploy to Static Web Apps'
