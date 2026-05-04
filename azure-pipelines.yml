@@ -46,7 +46,7 @@ stages:
 
     - script: |
         cd frontend
-        npm ci
+        npm install
         npm run build
       displayName: 'Install deps & build React app'
 
