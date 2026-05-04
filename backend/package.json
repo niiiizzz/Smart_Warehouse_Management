@@ -2,10 +2,10 @@
   "name": "backend",
   "version": "1.0.0",
   "main": "index.js",
+  
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js",
-    "test": "echo \"No tests configured\" && exit 0"
+  "start": "node src/index.js",
+  "test": "echo \"No tests yet\" && exit 0"
   },
   "keywords": [],
   "author": "",
