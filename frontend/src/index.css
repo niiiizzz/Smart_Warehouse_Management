@@ -1,0 +1,185 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@import "tailwindcss";
+
+/* ── Design Tokens ──────────────────────────────────────────── */
+@theme {
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'Outfit', sans-serif;
+
+  /* Yellow accent palette */
+  --color-yellow-50:  #fffde7;
+  --color-yellow-100: #fff9c4;
+  --color-yellow-200: #fff176;
+  --color-yellow-300: #ffee58;
+  --color-yellow-400: #ffeb3b;
+  --color-yellow-500: #F4B400;
+  --color-yellow-600: #e0a800;
+  --color-yellow-700: #c49600;
+
+  /* Pure B&W neutrals */
+  --color-ink-950:  #080808;
+  --color-ink-900:  #111111;
+  --color-ink-800:  #1a1a1a;
+  --color-ink-700:  #242424;
+  --color-ink-600:  #2e2e2e;
+  --color-ink-500:  #3d3d3d;
+  --color-ink-400:  #5a5a5a;
+  --color-ink-300:  #8a8a8a;
+  --color-ink-200:  #b3b3b3;
+  --color-ink-100:  #d4d4d4;
+  --color-ink-50:   #f0f0f0;
+}
+
+/* ── Base Reset ─────────────────────────────────────────────── */
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: #111111;
+  color: #f0f0f0;
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track  { background: #1a1a1a; }
+::-webkit-scrollbar-thumb  { background: #F4B400; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #e0a800; }
+
+/* ── Surface / Glass ────────────────────────────────────────── */
+/* Cards and panels: slightly elevated above the base background */
+.surface {
+  background: #1a1a1a;
+  border: 1px solid #262626;
+  border-radius: 12px;
+}
+
+.glass {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+/* Yellow-tinted highlight panel */
+.glass-yellow {
+  background: rgba(244, 180, 0, 0.08);
+  border: 1px solid rgba(244, 180, 0, 0.18);
+}
+
+/* ── Yellow Accent Utilities ────────────────────────────────── */
+.gradient-yellow {
+  background: linear-gradient(135deg, #F4B400 0%, #e0a800 100%);
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #F4B400, #ffe082);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Subtle vertical gradient for sidebar / panels */
+.gradient-surface {
+  background: linear-gradient(180deg, #141414 0%, #101010 100%);
+}
+
+.glow-yellow {
+  box-shadow: 0 0 24px rgba(244, 180, 0, 0.25);
+}
+
+.glow-yellow-sm {
+  box-shadow: 0 0 12px rgba(244, 180, 0, 0.15);
+}
+
+/* ── Animations ─────────────────────────────────────────────── */
+@keyframes pulse-glow {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.55; transform: scale(1.25); }
+}
+.pulse-dot { animation: pulse-glow 2.2s ease-in-out infinite; }
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-7px); }
+}
+.float-animation { animation: float 3.2s ease-in-out infinite; }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(-16px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.slide-in { animation: slideIn 0.25s ease-out; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up { animation: fadeUp 0.35s ease-out; }
+
+/* ── Interactive Lift ───────────────────────────────────────── */
+.hover-lift {
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(244, 180, 0, 0.15);
+}
+
+/* ── Sidebar Nav Items ──────────────────────────────────────── */
+.sidebar-item {
+  transition: all 0.12s ease;
+  border-left: 2px solid transparent;
+}
+.sidebar-item:hover {
+  background: rgba(244, 180, 0, 0.07);
+  border-left-color: rgba(244, 180, 0, 0.4);
+  color: #ffffff;
+}
+.sidebar-item.active {
+  background: rgba(244, 180, 0, 0.12);
+  border-left-color: #F4B400;
+  color: #F4B400;
+}
+
+/* ── Table Rows ─────────────────────────────────────────────── */
+.table-row-hover:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+/* ── Status Badges ──────────────────────────────────────────── */
+.badge-critical { background: rgba(239,68,68,0.12);  color: #f87171; border: 1px solid rgba(239,68,68,0.25); }
+.badge-high     { background: rgba(251,146,60,0.12); color: #fb923c; border: 1px solid rgba(251,146,60,0.25); }
+.badge-medium   { background: rgba(244,180,0,0.12);  color: #F4B400; border: 1px solid rgba(244,180,0,0.25); }
+.badge-low      { background: rgba(34,197,94,0.12);  color: #4ade80; border: 1px solid rgba(34,197,94,0.25); }
+
+/* ── Forklift Icon ──────────────────────────────────────────── */
+.forklift-icon {
+  filter: drop-shadow(0 0 8px rgba(244, 180, 0, 0.5));
+}
+
+/* ── Stock Meter ────────────────────────────────────────────── */
+.stock-meter-bar { transition: width 0.8s ease-out; }
+
+/* ── Form Inputs ────────────────────────────────────────────── */
+input, select, textarea {
+  font-family: 'Inter', sans-serif;
+}
+
+/* ── Recharts Tooltip ───────────────────────────────────────── */
+.recharts-tooltip-wrapper .custom-tooltip {
+  background: #1a1a1a;
+  border: 1px solid rgba(244, 180, 0, 0.25);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+/* ── Divider ────────────────────────────────────────────────── */
+.divider { border-color: #262626; }

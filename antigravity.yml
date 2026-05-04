@@ -1,0 +1,87 @@
+project:
+  name: smart-wms
+  description: Cloud-native Warehouse Management System
+  stack: react-node-azure
+  version: 1.0.0
+
+services:
+  frontend:
+    framework: react
+    runtime: node18
+    styling: tailwind
+    build:
+      command: npm run build
+      output: dist
+    dev:
+      command: npm run dev
+      port: 5173
+    env_file: .env.local
+
+  backend:
+    framework: express
+    runtime: node18
+    build:
+      command: npm install
+      start: node server.js
+    dev:
+      command: npm run dev
+      port: 5000
+    env_file: .env
+
+database:
+  type: cosmosdb
+  provider: azure
+  collections:
+    - users
+    - products
+    - orders
+    - notifications
+
+features:
+  - auth
+  - inventory
+  - orders
+  - analytics
+  - ml-module
+  - notifications
+  - demo-mode
+
+deployment:
+  cloud: azure
+  ci_cd: github_actions
+  regions:
+    - centralindia
+  services:
+    backend: azure-app-service
+    frontend: azure-static-web-apps
+    database: azure-cosmos-db
+    functions: azure-functions
+
+azure:
+  resource_group: wms-rg
+  location: centralindia
+  app_service:
+    name: wms-backend
+    plan: wms-plan
+    sku: B1
+    runtime: NODE|18-lts
+  static_web_app:
+    name: wms-frontend
+  cosmos_db:
+    name: wms-cosmos
+    kind: GlobalDocumentDB
+    database: wmsdb
+  function_app:
+    name: wms-functions
+    runtime: node
+    version: '~4'
+
+demo:
+  enabled: true
+  credentials:
+    admin:
+      email: admin@wms.dev
+      password: admin123
+    staff:
+      email: staff@wms.dev
+      password: staff123
