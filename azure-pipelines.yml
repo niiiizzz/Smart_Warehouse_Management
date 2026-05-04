@@ -25,7 +25,7 @@ stages:
   - job: TestBackend
     displayName: 'Backend Tests (Node + Express)'
     steps:
-    - task: NodeTool@0
+    - task: UseNode@1
       inputs:
         versionSpec: $(NODE_VERSION)
       displayName: 'Use Node.js $(NODE_VERSION)'
@@ -40,7 +40,7 @@ stages:
   - job: TestFrontend
     displayName: 'Frontend Build Check'
     steps:
-    - task: NodeTool@0
+    - task: UseNode@1
       inputs:
         versionSpec: $(NODE_VERSION)
 
@@ -65,7 +65,7 @@ stages:
           steps:
           - checkout: self
 
-          - task: NodeTool@0
+          - task: UseNode@1
             inputs:
               versionSpec: $(NODE_VERSION)
 
@@ -100,7 +100,7 @@ stages:
   - job: BuildAndDeployReact
     displayName: 'Build Vite + Deploy to Static Web Apps'
     steps:
-    - task: NodeTool@0
+    - task: UseNode@1
       inputs:
         versionSpec: $(NODE_VERSION)
 
@@ -112,8 +112,8 @@ stages:
 
     - task: AzureStaticWebApp@0
       inputs:
-        azure_static_web_apps_api_token: $(e1cb9c6c0bb34f2ca0ef178eab17259ee90aade0697681454b18c3d069708d4107-6cb3d69a-df5c-40df-a5b5-7af43a048af400021110058ce200)
-        app_location: '/frontend'
+        azure_static_web_apps_api_token: $(bdd79bfb612a08efb677daf0add5983b087b05d2c4678103386c1e408f706a1c07-9621f714-33cc-4d74-8857-63f67dfc247d00002160aa39e700)
+        app_location: 'frontend'
         output_location: 'dist'
         skip_app_build: true
       displayName: 'Deploy to Static Web Apps'
