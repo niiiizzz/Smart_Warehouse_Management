@@ -27,7 +27,7 @@ stages:
     steps:
     - task: UseNode@1
       inputs:
-        versionSpec: $(NODE_VERSION)
+        version: $(NODE_VERSION)
       displayName: 'Use Node.js $(NODE_VERSION)'
 
     - script: |
@@ -42,9 +42,11 @@ stages:
     steps:
     - task: UseNode@1
       inputs:
-        versionSpec: $(NODE_VERSION)
+        version: $(NODE_VERSION)
 
     - script: |
+        node -v
+        npm -v
         cd frontend
         npm install
         npm run build
@@ -67,7 +69,7 @@ stages:
 
           - task: UseNode@1
             inputs:
-              versionSpec: $(NODE_VERSION)
+              version: $(NODE_VERSION)
 
           - script: |
               cd backend
@@ -102,11 +104,13 @@ stages:
     steps:
     - task: UseNode@1
       inputs:
-        versionSpec: $(NODE_VERSION)
+        version: $(NODE_VERSION)
 
     - script: |
+        node -v
+        npm -v
         cd frontend
-        npm ci
+        npm install
         npm run build
       displayName: 'Build Vite React app'
 
